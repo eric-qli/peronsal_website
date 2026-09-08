@@ -3,7 +3,7 @@ export const siteConfig = {
   title: "Software Engineer / Computer Science & Statistics",
   intro:
     "BSc Computer Science (Specialist) and Statistics (Major) at the University of Toronto, with experience in data engineering, full-stack development, and AI-powered application tooling.",
-  email: "ericqi.li@mail.utoronto.ca",
+  email: "eric.qi.li@outlook.com",
   phone: "778-929-1402",
   links: {
     github: "https://github.com/eric-qli",
@@ -22,28 +22,42 @@ export const educationContent = {
 
 export const aboutContent = {
   paragraph:
-    "I'm a Computer Science and Statistics student at the University of Toronto with hands-on experience building production data pipelines, backend services, and NLP systems. At Royal Bank of Canada, I worked as a Data Engineer on CDC pipelines, transit hierarchy tooling, and incident report classification. At Deutsche Telekom, I built office automation workflows with Java and integrated workflow engine APIs. I've also built full-stack projects including an AI-powered job application platform and personal portfolio.",
+    "I'm a Computer Science and Statistics graduate from the University of Toronto with hands-on experience building production data pipelines, backend services, and NLP systems. At Quantumera AI, I worked as a Software Development Engineer Intern building AWS-backed data validation pipelines for transportation data. At Royal Bank of Canada, I worked as a Data Engineer on CDC pipelines, transit hierarchy tooling, and incident report classification. At Deutsche Telekom, I built office automation workflows with Spring Boot and Camunda. I've also built full-stack projects including an AI-powered job application platform and personal portfolio.",
 };
 
 export const experiences = [
   {
+    company: "Quantumera AI",
+    role: "Software Development Engineer Intern",
+    period: "May 2025 – August 2025",
+    location: "San Francisco, CA",
+    highlights: [
+      "Gathered transportation data from datasets and public APIs, processed data using SQS, and managed storage in S3, enabling scalable AI-driven transportation solutions.",
+      "Developed a validation pipeline and deployed a backend service on AWS EC2 to validate transportation data and support downstream processing.",
+    ],
+  },
+  {
     company: "Royal Bank of Canada",
-    role: "Data Engineer",
+    role: "Data Engineer Intern",
     period: "May 2024 – April 2025",
     location: "Toronto, ON",
     highlights: [
-      "Designed and implemented a Python (Pandas) CDC pipeline to clean and transform large datasets, generate surrogate keys, and keep records in near–real-time sync across multiple sources, separating new, updated, and closed units for downstream systems.",
-      "Re-engineered the transit hierarchy used for risk assessment by matching transits across legal entity, location, and financial metrics with Python/Pandas, and built a React validation app with backend services to manage hierarchy changes and improve data quality.",
-      "Built an end-to-end NLP pipeline in spaCy to convert free-text incident reports into structured fields, labeled a historical dataset, and trained a supervised text-classification model to auto-tag event type, business line, and root cause, improving searchability and reuse of past risk events.",
+      "Built a full-stack risk hierarchy management platform using React, Node.js, and PostgreSQL to align transit, office, branch, and legal-entity data across multiple source systems.",
+      "Developed Python data pipelines to ingest database and Excel data, normalize inconsistent formats, and transform nested JSON into a recursive hierarchy model for downstream validation.",
+      "Implemented validation checks to detect hierarchy mismatches and mutual-exclusivity conflicts, helping business stakeholders identify ownership and legal-entity changes.",
+      "Consolidated 2,000+ RBC branch and office records into a searchable source of truth, ensuring risk events were mapped to the correct organizational identifiers.",
+      "Designed a Python CDC service that monitors 2,000+ organizational records and cross-validates structural changes against 16,000+ employee records.",
+      "Prototyped an NLP pipeline using spaCy to analyze 10,000+ historical risk-event records and automate classification of event type, business line, and root cause.",
     ],
   },
   {
     company: "Deutsche Telekom",
-    role: "Software Engineer",
+    role: "Software Development Engineer Intern",
     period: "May 2023 – August 2023",
     location: "Beijing, China",
     highlights: [
-      "Built an office automation web application using the Cumulocity workflow engine, implementing Java backend services, CRUD operations, and workflow APIs.",
+      "Developed an office-automation web application using Spring Boot and Camunda, implementing backend services, CRUD operations, and workflow APIs.",
+      "Modeled approval processes as BPMN workflows and built REST APIs for CRUD and workflow actions, using Camunda to manage process state, task assignment, and submit-review-approve transitions.",
     ],
   },
 ];
@@ -70,7 +84,7 @@ export const projects = [
     title: "Mini Operating System Kernel",
     period: "Feb 2026 – Present",
     description:
-      "Implemented a Unix-inspired process management kernel in C, including fork, exec, wait, system call handling, process control blocks (PCBs), and cooperative context switching on an emulated x86-64 CPU.",
+      "Implemented a lightweight x86-64 OS kernel in C on the Unicorn CPU emulator, supporting process management and core system calls. Built a system-call dispatch path that captures syscall instructions, extracts syscall numbers and arguments from CPU registers, dispatches handlers through a syscall table, and restores process context. Implemented per-process 4 KiB address spaces with bounds-checked user/kernel memory access and fork() via full memory and register-context replication.",
     tags: ["C", "CMake", "Unicorn Engine"],
     github: "https://github.com/eric-qli/mini-os",
     demo: "https://github.com/eric-qli/mini-os",
@@ -112,11 +126,20 @@ export const skillGroups = [
   },
   {
     category: "Frameworks",
-    skills: ["React", "Node.js", "Express", "Django/Flask"],
+    skills: ["Spring Boot", "React", "Node.js", "Express", "Django/Flask", "Camunda"],
   },
   {
     category: "Tools",
-    skills: ["Git", "Docker", "Linux", "VS Code", "IntelliJ"],
+    skills: [
+      "AWS (EC2, S3, SQS)",
+      "Git",
+      "Docker",
+      "Linux",
+      "PostgreSQL",
+      "CMake",
+      "spaCy",
+      "Unicorn Engine",
+    ],
   },
 ];
 
