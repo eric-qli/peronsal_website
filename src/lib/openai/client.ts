@@ -4,7 +4,7 @@ import OpenAI from "openai";
 
 let openaiClient: OpenAI | null = null;
 
-export const DEFAULT_EXTRACTION_MODEL = "gpt-5-mini";
+export const DEFAULT_EXTRACTION_MODEL = "gpt-6-luna";
 
 export function createOpenAIClient(): OpenAI {
   if (openaiClient) {

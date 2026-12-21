@@ -65,6 +65,7 @@ export async function extractJobInformation(
   try {
     const response = await client.responses.parse({
       model,
+      ...(model === "gpt-6-luna" ? { reasoning: { effort: "none" as const } } : {}),
       input: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: jobDescription },
